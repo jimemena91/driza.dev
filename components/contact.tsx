@@ -13,6 +13,32 @@ export function Contact() {
   const [business, setBusiness] = useState("")
   const [phone, setPhone] = useState("")
   const [msg, setMsg] = useState("")
+  const [trap, setTrap] = useState("")
+  const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle")
+  const endpoint = SITE.formEndpoint
+
+  async function send(e: React.FormEvent) {
+    e.preventDefault()
+    if (!endpoint || status === "sending") return
+    if (trap) return setStatus("ok") // un robot completó el campo oculto: se ignora
+    if (!name.trim() || !phone.trim()) return setStatus("error")
+    setStatus("sending")
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ _subject: "Consulta desde driza.dev", nombre: name, negocio: business, whatsapp: phone, mensaje: msg }),
+      })
+      if (!res.ok) throw new Error("no ok")
+      setStatus("ok")
+      setName("")
+      setBusiness("")
+      setPhone("")
+      setMsg("")
+    } catch {
+      setStatus("error")
+    }
+  }
 
   const text = [
     `Hola, soy ${name || "..."}${business ? ` (${business})` : ""}.`,
@@ -40,7 +66,7 @@ export function Contact() {
           </ul>
         </div>
 
-        <form onSubmit={(e) => e.preventDefault()} className="rounded-2xl border border-white/15 bg-[#0b0c12]/85 p-6 backdrop-blur">
+        <form onSubmit={send} className="rounded-2xl border border-white/15 bg-[#0b0c12]/85 p-6 backdrop-blur">
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block text-sm font-medium text-white/85">
               Nombre
@@ -59,7 +85,27 @@ export function Contact() {
               <textarea value={msg} onChange={(e) => setMsg(e.target.value)} rows={3} className={field} placeholder="Contame sobre tu negocio y lo que necesitás..." />
             </label>
           </div>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          <input type="text" name="_gotcha" value={trap} onChange={(e) => setTrap(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+          {endpoint && status === "ok" && (
+            <p role="status" className="mt-5 rounded-xl border border-[#2fd36b]/40 bg-[#2fd36b]/10 px-4 py-3 text-sm text-white/90">
+              ¡Gracias! Recibimos tu consulta y te escribimos pronto.
+            </p>
+          )}
+          {endpoint && status === "error" && (
+            <p role="alert" className="mt-5 rounded-xl border border-[#ff3d5e]/40 bg-[#ff3d5e]/10 px-4 py-3 text-sm text-white/90">
+              No pudimos enviarla. Revisá que tengas tu nombre y WhatsApp, o escribinos directo por WhatsApp.
+            </p>
+          )}
+          {endpoint && (
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#ffd75a] to-[#f2a91a] px-4 py-3.5 text-sm font-bold text-[#14100a] shadow-[0_0_22px_rgba(255,199,44,0.3)] transition hover:brightness-110 disabled:opacity-60"
+            >
+              {status === "sending" ? "Enviando..." : "Enviar consulta"}
+            </button>
+          )}
+          <div className={`grid gap-3 ${endpoint ? "mt-3" : "mt-5 sm:grid-cols-2"}`}>
             <a
               href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`}
               target="_blank"
@@ -68,12 +114,14 @@ export function Contact() {
             >
               <MessageCircle className="h-5 w-5 shrink-0" /> Enviar por WhatsApp
             </a>
+            {!endpoint && (
             <a
               href={`mailto:${SITE.email}?subject=${encodeURIComponent("Consulta desde driza.dev")}&body=${encodeURIComponent(text)}`}
               className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-b from-[#ffd75a] to-[#f2a91a] px-4 py-3.5 text-sm font-bold text-[#14100a] shadow-[0_0_22px_rgba(255,199,44,0.3)] transition hover:brightness-110"
             >
               <Mail className="h-5 w-5 shrink-0" /> Enviar por Email
             </a>
+            )}
           </div>
         </form>
       </div>

@@ -3,6 +3,8 @@ export const SITE = {
   // Dirección principal del sitio (la que ve Google). Hoy driza.dev redirige a www.
   url: "https://www.driza.dev",
   email: "drizadev@gmail.com",
+  /** Dirección del formulario (Formspree: https://formspree.io/f/xxxxxxxx). Vacía: el formulario abre WhatsApp o el correo, como antes. */
+  formEndpoint: "",
   whatsapp: "5492634280009", // formato internacional, sin + ni espacios
   location: "Argentina",
   since: 2024, // año que aparece en el logo y en el pie
