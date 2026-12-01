@@ -206,6 +206,12 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                 <div key={pl.name} className="flex flex-col rounded-2xl border p-6" style={{ borderColor: `${color}66`, background: `linear-gradient(160deg, ${color}1c, #0b0c12 70%)` }}>
                   <h3 className="font-head text-2xl font-extrabold">{pl.name}</h3>
                   <p className="mt-1 text-sm text-white/65">{pl.tagline}</p>
+                  {pl.price && (
+                    <p className="mt-4 flex items-baseline gap-1.5">
+                      <span className="font-head text-4xl font-extrabold" style={{ color }}>{pl.price}</span>
+                      <span className="text-sm text-white/60">por mes</span>
+                    </p>
+                  )}
                   <ul className="mt-5 space-y-2.5">
                     {pl.items.map((it) => (
                       <li key={it} className="flex items-start gap-2.5 text-sm text-white/90">
@@ -214,8 +220,8 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                       </li>
                     ))}
                   </ul>
-                  <a href={whatsappLink(`Hola, me interesa el plan ${pl.name} de ${p.name}. ¿Me pasás los valores?`)} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10">
-                    Consultar valores <ArrowRight className="h-4 w-4" />
+                  <a href={whatsappLink(`Hola, me interesa el plan ${pl.name} de ${p.name}. ${pl.price ? "Quiero más información." : "¿Me pasás los valores?"}`)} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10">
+                    {pl.price ? "Quiero este plan" : "Consultar valores"} <ArrowRight className="h-4 w-4" />
                   </a>
                 </div>
               ))}

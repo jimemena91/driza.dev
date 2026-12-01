@@ -1,5 +1,5 @@
 // Contenido de la página de cada sistema (/productos/[id]).
-// Sale de las propuestas comerciales. No lleva precios: se consultan por WhatsApp.
+// Sale de las propuestas comerciales. Solo DrizaLink muestra la mensualidad (campo price); el resto se consulta por WhatsApp.
 import type { ProductId } from "@/lib/site"
 
 export type Shot = {
@@ -23,7 +23,7 @@ export type Detail = {
   groups: { title: string; note?: string; items: string[] }[]
   shotsTitle?: string
   shots?: Shot[]
-  plans?: { name: string; tagline: string; items: string[] }[]
+  plans?: { name: string; tagline: string; price?: string; items: string[] }[]
   plansNote?: string
   extras?: { title: string; items: { title: string; text: string }[] }
   needs?: { title: string; items: string[] }
@@ -127,20 +127,23 @@ export const DETAILS: Record<ProductId, Detail> = {
       {
         name: "Online",
         tagline: "Tu tienda online con tu marca.",
+        price: "$120.000",
         items: ["Tienda online propia, con tu logo y tus colores", "Pedido por WhatsApp en un solo paso", "Panel de pedidos y de clientes", "Reparto a domicilio"],
       },
       {
         name: "Comercio",
         tagline: "La tienda y el mostrador, sobre un mismo catálogo.",
+        price: "$160.000",
         items: ["Todo lo del plan Online", "Punto de venta integrado a la tienda", "Hasta 5 cajas, con usuarios vendedores", "Costo, margen e IVA de cada producto"],
       },
       {
         name: "Plus",
         tagline: "Todo el sistema, con un asistente de IA.",
+        price: "$200.000",
         items: ["Todo lo del plan Comercio", "DriBot dentro de tu panel", "Consultas de ventas, stock y ganancia (hasta 500 por mes)", "Próxima integración: DriBot en WhatsApp"],
       },
     ],
-    plansNote: "También hay un combo Online + DriBot, sin punto de venta. Los valores se pasan por consulta.",
+    plansNote: "Valores por mes, en pesos argentinos. Son precios promocionales: se mantienen 12 meses desde la puesta en marcha y después se actualizan cada 3 meses según la inflación. Los planes Comercio y Plus incluyen hasta 5 cajas; desde la sexta, $20.000 por mes por caja. También hay un combo Online + DriBot, sin punto de venta, a $170.000 por mes. La implementación se paga una sola vez y se acuerda según tu comercio.",
     extras: {
       title: "Desarrollos a medida",
       items: [
