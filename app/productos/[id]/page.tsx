@@ -200,7 +200,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
       {d.plans && (
         <section className="border-t border-white/10 px-5 py-14 lg:px-8 lg:py-20">
           <div className="mx-auto max-w-7xl">
-            <SectionTitle kicker="Planes" title="Tres planes, cada uno suma al anterior" color={color} />
+            <SectionTitle kicker="Planes" title={d.plansTitle ?? "Tres planes, cada uno suma al anterior"} color={color} />
             <div className="grid gap-5 md:grid-cols-3">
               {d.plans.map((pl) => (
                 <div key={pl.name} className="flex flex-col rounded-2xl border p-6" style={{ borderColor: `${color}66`, background: `linear-gradient(160deg, ${color}1c, #0b0c12 70%)` }}>
@@ -227,6 +227,23 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                 </div>
               ))}
             </div>
+            {d.addons && (
+              <div className="mt-10">
+                <h3 className="font-head text-xl font-extrabold">{d.addons.title}</h3>
+                <div className="mt-4 grid gap-5 md:grid-cols-3">
+                  {d.addons.items.map((a) => (
+                    <div key={a.name} className="flex flex-col rounded-2xl border border-white/12 bg-white/[0.03] p-6">
+                      <h4 className="font-head text-base font-bold">{a.name}</h4>
+                      <p className="mt-2 text-sm leading-relaxed text-white/70">{a.text}</p>
+                      <p className="mt-auto flex items-baseline gap-1.5 pt-4">
+                        <span className="font-head text-3xl font-extrabold" style={{ color }}>{a.price}</span>
+                        <span className="text-sm text-white/60">por mes</span>
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
             {d.plansNote && <p className="mt-5 text-sm text-white/60">{d.plansNote}</p>}
           </div>
         </section>

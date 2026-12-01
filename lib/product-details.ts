@@ -24,7 +24,9 @@ export type Detail = {
   shotsTitle?: string
   shots?: Shot[]
   plans?: { name: string; tagline: string; price?: string; setup?: string; items: string[] }[]
+  plansTitle?: string
   plansNote?: string
+  addons?: { title: string; items: { name: string; text: string; price: string }[] }
   extras?: { title: string; items: { title: string; text: string }[] }
   needs?: { title: string; items: string[] }
   steps?: { title: string; text: string }[]
@@ -63,7 +65,7 @@ export const DETAILS: Record<ProductId, Detail> = {
       },
       {
         title: "Mostrador (punto de venta)",
-        note: "Planes Comercio y Plus",
+        note: "Planes Gestión, Comercio y Plus",
         items: [
           "Hasta 5 cajas en funcionamiento, con traspasos de efectivo entre ellas",
           "Apertura y cierre de caja con horario y monto, e ingresos y gastos registrados",
@@ -80,15 +82,26 @@ export const DETAILS: Record<ProductId, Detail> = {
         ],
       },
       {
+        title: "Configuración según el rubro",
+        note: "Plan Gestión",
+        items: [
+          "Carnicerías: venta por peso y cortes",
+          "Verdulerías: productos por kilo o por unidad",
+          "Ferreterías: códigos, variantes y proveedores",
+          "Almacenes: control de stock y caja",
+          "La configuración específica y cualquier módulo especial se definen durante la implementación",
+        ],
+      },
+      {
         title: "Asistente de IA (DriBot)",
-        note: "Plan Plus",
+        note: "DriBot Gestión y DriBot Conversacional",
         items: [
           "Le preguntás en lenguaje cotidiano por ventas, productos más vendidos, stock y ganancia",
           "Incluye hasta 500 consultas por mes; para un uso mayor se acuerda un paquete adicional",
           "Procesa las consultas con un proveedor externo de inteligencia artificial, sin exponer los datos de tu negocio",
           "Los vendedores lo usan sin acceso a costos ni ganancia",
           "DriBot sugiere y vos decidís: nada se envía, se cambia o se compra sin tu autorización",
-          "Próxima integración incluida: DriBot en WhatsApp",
+          "DriBot Conversacional: atención automatizada por WhatsApp, con respuestas sobre productos y precios y ayuda para iniciar pedidos",
         ],
       },
       {
@@ -123,13 +136,21 @@ export const DETAILS: Record<ProductId, Detail> = {
       { src: "/capturas/link/pedidos.webp", title: "Panel de pedidos", caption: "Todos los pedidos con su estado, modalidad (retiro o envío) y fecha; filtros y hoja de reparto lista para imprimir.", w: 1400, h: 1069 },
       { src: "/capturas/link/link-go.webp", title: "Link Go en el celular", caption: "Acciones rápidas sin entrar al panel: vender, controlar stock, sumar o restar, cargar un producto y actualizar precios.", w: 600, h: 1169, device: "celular" },
     ],
+    plansTitle: "Elegí la solución que necesita tu comercio",
     plans: [
       {
         name: "Online",
         tagline: "Tu tienda online con tu marca.",
         price: "$120.000",
         setup: "$150.000",
-        items: ["Tienda online propia, con tu logo y tus colores", "Pedido por WhatsApp en un solo paso", "Panel de pedidos y de clientes", "Reparto a domicilio"],
+        items: ["Tienda propia con logo y colores", "Pedidos por WhatsApp en un solo paso", "Panel de pedidos y de clientes", "Reparto a domicilio"],
+      },
+      {
+        name: "Gestión",
+        tagline: "Administrá tu comercio, sin tienda online.",
+        price: "$120.000",
+        setup: "$150.000",
+        items: ["Punto de venta y caja", "Productos, costos y stock", "Usuarios y cuenta corriente", "Reportes y ganancias"],
       },
       {
         name: "Comercio",
@@ -138,15 +159,16 @@ export const DETAILS: Record<ProductId, Detail> = {
         setup: "$200.000",
         items: ["Todo lo del plan Online", "Punto de venta integrado a la tienda", "Hasta 5 cajas, con usuarios vendedores", "Costo, margen e IVA de cada producto"],
       },
-      {
-        name: "Plus",
-        tagline: "Todo el sistema, con un asistente de IA.",
-        price: "$200.000",
-        setup: "$250.000",
-        items: ["Todo lo del plan Comercio", "DriBot dentro de tu panel", "Consultas de ventas, stock y ganancia (hasta 500 por mes)", "Próxima integración: DriBot en WhatsApp"],
-      },
     ],
-    plansNote: "Valores por mes, en pesos argentinos. Son precios promocionales: se mantienen 12 meses desde la puesta en marcha y después se actualizan cada 3 meses según la inflación. Los planes Comercio y Plus incluyen hasta 5 cajas; desde la sexta, $20.000 por mes por caja. En todos los planes: Link Go, la app de acciones rápidas, además de reparto y códigos QR. También hay un combo Online + DriBot, sin punto de venta, a $170.000 por mes y $200.000 de implementación.",
+    addons: {
+      title: "Sumá DriBot, tu asistente de IA",
+      items: [
+        { name: "Online o Gestión + DriBot Gestión", text: "Un asistente de IA para consultar ventas, stock y ganancias del negocio.", price: "$150.000" },
+        { name: "Online o Gestión + DriBot Gestión + Conversacional", text: "Suma la atención automatizada por WhatsApp: responde consultas y ayuda a iniciar pedidos.", price: "$170.000" },
+        { name: "Driza Plus", text: "El plan Comercio con los dos módulos de DriBot.", price: "$200.000" },
+      ],
+    },
+    plansNote: "Valores por mes, en pesos argentinos. Son precios promocionales: se mantienen 12 meses desde la puesta en marcha y después se actualizan cada 3 meses según la inflación. El plan Comercio incluye hasta 5 cajas. En todos los planes: Link Go, la app de acciones rápidas, además de reparto y herramientas QR. El servidor, la base de datos, el soporte, las copias de seguridad y las actualizaciones están incluidos en la mensualidad. La implementación de los planes con DriBot se acuerda según tu comercio.",
     extras: {
       title: "Desarrollos a medida",
       items: [
@@ -282,7 +304,7 @@ export const DETAILS: Record<ProductId, Detail> = {
     ],
     groups: [
       { title: "Bandeja de WhatsApp", items: ["Todas las conversaciones en un solo lugar", "Respuestas por palabras clave y horarios", "Contactos con etiquetas e historial", "Integrado con el e-commerce del ecosistema"] },
-      { title: "Asistente de IA en DrizaLink", note: "Plan Plus de DrizaLink", items: ["Consulta de ventas, productos más vendidos, stock y ganancia", "Cada persona ve solo lo que su rol permite", "Sugiere y vos decidís: nada se envía, se cambia o se compra sin tu autorización"] },
+      { title: "Asistente de IA en DrizaLink", note: "DriBot Gestión en DrizaLink", items: ["Consulta de ventas, productos más vendidos, stock y ganancia", "Cada persona ve solo lo que su rol permite", "Sugiere y vos decidís: nada se envía, se cambia o se compra sin tu autorización"] },
     ],
     connects: [
       { id: "link", text: "Funciona dentro del panel de DrizaLink, sobre los datos de tu negocio." },
