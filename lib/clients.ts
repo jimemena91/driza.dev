@@ -13,7 +13,7 @@ export type Client = {
 
 export const CLIENTS: Client[] = [
   { name: "Casa Martínez", logo: "/clientes/casa-martinez.webp", href: "https://www.casamartinezrivadavia.com.ar", systems: ["link", "tx"] },
-  { name: "LK Distribuciones Eléctricas", logo: "/clientes/lk-distribuciones.webp", systems: ["link", "bot"] },
+  { name: "LK Distribuciones Eléctricas", logo: "/clientes/lk-distribuciones.webp", href: "https://lkdistribuciones.online/lk-distribuciones", systems: ["link", "bot"] },
   { name: "Electropaz", logo: "/clientes/electropaz.webp", systems: ["link"] },
   { name: "Farmacia Cruz Verde", logo: "/clientes/cruz-verde.webp", systems: ["tx"] },
   { name: "Shell 2 Drugstore", logo: "/clientes/shell-2-drugstore.webp", systems: ["link"] },
