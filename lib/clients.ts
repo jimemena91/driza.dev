@@ -16,7 +16,7 @@ export const CLIENTS: Client[] = [
   { name: "LK Distribuciones Eléctricas", logo: "/clientes/lk-distribuciones.webp", href: "https://lkdistribuciones.online/lk-distribuciones", systems: ["link", "bot"] },
   { name: "Electropaz", logo: "/clientes/electropaz.webp", systems: ["link"] },
   { name: "Farmacia Cruz Verde", logo: "/clientes/cruz-verde.webp", systems: ["tx"] },
-  { name: "Shell 2 Drugstore", logo: "/clientes/shell-2-drugstore.webp", systems: ["link"] },
+  { name: "Shell 2 Drugstore", logo: "/clientes/shell-2-drugstore.webp", href: "https://shell2.link.driza.dev/shell2", systems: ["link"] },
   { name: "El Biguá", logo: "/clientes/el-bigua.webp", systems: ["camp"] },
 ]
 
