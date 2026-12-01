@@ -212,6 +212,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                       <span className="text-sm text-white/60">por mes</span>
                     </p>
                   )}
+                  {pl.setup && <p className="mt-1 text-sm text-white/60">+ {pl.setup} de implementación, pago único</p>}
                   <ul className="mt-5 space-y-2.5">
                     {pl.items.map((it) => (
                       <li key={it} className="flex items-start gap-2.5 text-sm text-white/90">

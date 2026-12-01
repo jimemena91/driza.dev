@@ -23,7 +23,7 @@ export type Detail = {
   groups: { title: string; note?: string; items: string[] }[]
   shotsTitle?: string
   shots?: Shot[]
-  plans?: { name: string; tagline: string; price?: string; items: string[] }[]
+  plans?: { name: string; tagline: string; price?: string; setup?: string; items: string[] }[]
   plansNote?: string
   extras?: { title: string; items: { title: string; text: string }[] }
   needs?: { title: string; items: string[] }
@@ -128,22 +128,25 @@ export const DETAILS: Record<ProductId, Detail> = {
         name: "Online",
         tagline: "Tu tienda online con tu marca.",
         price: "$120.000",
+        setup: "$150.000",
         items: ["Tienda online propia, con tu logo y tus colores", "Pedido por WhatsApp en un solo paso", "Panel de pedidos y de clientes", "Reparto a domicilio"],
       },
       {
         name: "Comercio",
         tagline: "La tienda y el mostrador, sobre un mismo catálogo.",
         price: "$160.000",
+        setup: "$200.000",
         items: ["Todo lo del plan Online", "Punto de venta integrado a la tienda", "Hasta 5 cajas, con usuarios vendedores", "Costo, margen e IVA de cada producto"],
       },
       {
         name: "Plus",
         tagline: "Todo el sistema, con un asistente de IA.",
         price: "$200.000",
+        setup: "$250.000",
         items: ["Todo lo del plan Comercio", "DriBot dentro de tu panel", "Consultas de ventas, stock y ganancia (hasta 500 por mes)", "Próxima integración: DriBot en WhatsApp"],
       },
     ],
-    plansNote: "Valores por mes, en pesos argentinos. Son precios promocionales: se mantienen 12 meses desde la puesta en marcha y después se actualizan cada 3 meses según la inflación. Los planes Comercio y Plus incluyen hasta 5 cajas; desde la sexta, $20.000 por mes por caja. También hay un combo Online + DriBot, sin punto de venta, a $170.000 por mes. La implementación se paga una sola vez y se acuerda según tu comercio.",
+    plansNote: "Valores por mes, en pesos argentinos. Son precios promocionales: se mantienen 12 meses desde la puesta en marcha y después se actualizan cada 3 meses según la inflación. Los planes Comercio y Plus incluyen hasta 5 cajas; desde la sexta, $20.000 por mes por caja. En todos los planes: Link Go, la app de acciones rápidas, además de reparto y códigos QR. También hay un combo Online + DriBot, sin punto de venta, a $170.000 por mes y $200.000 de implementación.",
     extras: {
       title: "Desarrollos a medida",
       items: [
