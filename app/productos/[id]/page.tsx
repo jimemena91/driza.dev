@@ -23,11 +23,21 @@ function find(id: string) {
   return PRODUCTS.find((p) => p.id === id)
 }
 
+// Títulos pensados para lo que la gente busca en Google (se completan con " | Driza").
+const SEO_TITLES: Record<string, string> = {
+  link: "DrizaLink: sistema de gestión, tienda online y punto de venta",
+  tx: "DrizaTx: sistema de turnos y colas de atención",
+  camp: "DrizaCamp: software de gestión para campings y guarderías náuticas",
+  bot: "DriBot: chatbot de WhatsApp con respuestas automáticas",
+  points: "DrizaPoints: programa de puntos para fidelizar clientes",
+  locus: "Locus: sistema de reservas para canchas y turnos",
+}
+
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { id } = await params
   const p = find(id)
   if (!p) return {}
-  const title = `${p.name}: ${p.title}`
+  const title = SEO_TITLES[p.id] ?? `${p.name}: ${p.title}`
   const description = DETAILS[p.id].tagline
   return {
     title,
@@ -61,14 +71,21 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: p.name,
-    description: d.tagline,
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
-    url: `${SITE.url}/productos/${p.id}`,
-    inLanguage: "es-AR",
-    publisher: { "@type": "Organization", name: "Driza", url: SITE.url },
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        name: p.name,
+        description: d.tagline,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        url: `${SITE.url}/productos/${p.id}`,
+        inLanguage: "es-AR",
+        publisher: { "@type": "Organization", name: "Driza", url: SITE.url },
+      },
+      ...(d.faq?.length
+        ? [{ "@type": "FAQPage", mainEntity: d.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }]
+        : []),
+    ],
   }
 
   return (

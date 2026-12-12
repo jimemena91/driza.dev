@@ -2,6 +2,8 @@
 export const SITE = {
   // Dirección principal del sitio (la que ve Google). Hoy driza.dev redirige a www.
   url: "https://www.driza.dev",
+  /** Código de verificación de Google Search Console (la parte de content="..." de la etiqueta meta). Vacío: no se agrega. */
+  googleVerification: "",
   email: "drizadev@gmail.com",
   /** Dirección del formulario (Formspree: https://formspree.io/f/xxxxxxxx). Vacía: el formulario abre WhatsApp o el correo, como antes. */
   formEndpoint: "",
